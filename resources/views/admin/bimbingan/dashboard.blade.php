@@ -86,6 +86,7 @@
                                 <th style="padding: 12px; text-align: left; color: #1a5d4d; font-weight: 700;">Dosen Pembimbing</th>
                                 <th style="padding: 12px; text-align: center; color: #1a5d4d; font-weight: 700;">Status</th>
                                 <th style="padding: 12px; text-align: center; color: #1a5d4d; font-weight: 700;">Tanggal</th>
+                                <th class="p-3 text-left">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -108,6 +109,9 @@
                                 </td>
                                 <td style="padding: 16px 12px; text-align: center; color: #666; font-size: 0.9rem;">
                                     {{ $bimbingan->created_at->format('d M Y') }}
+                                </td>
+                                <td class="p-3 whitespace-nowrap">
+                                    <a class="dash-link" href="{{ route('admin.bimbingan.show', ['bimbingan' => $bimbingan, 'dari' => 'dashboard']) }}">Lihat Bimbingan</a>
                                 </td>
                             </tr>
                             @endforeach

@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 class BimbinganMonitoringController extends Controller
 {
 
-    public function dashboard()
+    public function dashboard(Request $request)
     {
         $totalMahasiswa = Mahasiswa::count();
         $mahasiswaBimbingan = Bimbingan::distinct('nim')->count('nim');
@@ -27,12 +27,28 @@ class BimbinganMonitoringController extends Controller
             'belum_direview' => Bimbingan::where('status', 'belum_direview')->count(),
         ];
 
+        $admin = $request->user('web');
         $bimbinganTerbaru = Bimbingan::with('mahasiswa', 'dosenPembimbing.dosen')
+            ->when(!$admin->isSuperAdmin(), fn ($query) => $query->whereHas(
+                'mahasiswa',
+                fn ($students) => $students->withKegiatanIn($admin->getAllowedKegiatan())
+            ))
             ->orderBy('created_at', 'desc')
             ->limit(10)
             ->get();
 
         return view('admin.bimbingan.dashboard', compact('statistik', 'bimbinganTerbaru'));
+    }
+
+    public function show(Request $request, Bimbingan $bimbingan)
+    {
+        $admin = $request->user('web');
+        abort_unless($admin->isSuperAdmin() || $bimbingan->mahasiswa()
+            ->withKegiatanIn($admin->getAllowedKegiatan())->exists(), 403);
+
+        $bimbingan->load('mahasiswa', 'dosenPembimbing.dosen');
+
+        return view('admin.bimbingan.show', compact('bimbingan'));
     }
 
     public function mahasiswaBelumBimbingan()

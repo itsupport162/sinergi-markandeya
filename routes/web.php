@@ -129,6 +129,7 @@ Route::middleware(['auth:web'])->group(function () {
     Route::get('/admin/bimbingan/perlu-revisi', [\App\Http\Controllers\Admin\BimbinganMonitoringController::class, 'permohonanPerluRevisi'])->name('admin.bimbingan.perlu-revisi');
     Route::get('/admin/bimbingan/dosen-performa', [\App\Http\Controllers\Admin\BimbinganMonitoringController::class, 'dosenPembimbingPerforma'])->name('admin.bimbingan.dosen-performa');
     Route::get('/admin/bimbingan/laporan', [\App\Http\Controllers\Admin\BimbinganMonitoringController::class, 'laporan'])->name('admin.bimbingan.laporan');
+    Route::get('/admin/bimbingan/{bimbingan}', [\App\Http\Controllers\Admin\BimbinganMonitoringController::class, 'show'])->whereNumber('bimbingan')->name('admin.bimbingan.show');
 
     // Monitoring Login Activity
     Route::get('/admin/login-activity', [\App\Http\Controllers\Admin\LoginActivityController::class, 'dashboard'])->name('admin.login-activity.dashboard');
