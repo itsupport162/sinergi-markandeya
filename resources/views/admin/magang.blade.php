@@ -49,6 +49,7 @@
                         <th class="px-6 py-4 bg-gray-50/50 text-xs font-bold text-gray-400 uppercase tracking-widest border-b border-gray-100 text-center">Nilai Akhir</th>
                         <th class="px-6 py-4 bg-gray-50/50 text-xs font-bold text-gray-400 uppercase tracking-widest border-b border-gray-100 text-center">Status</th>
                         <th class="px-6 py-4 bg-gray-50/50 text-xs font-bold text-gray-400 uppercase tracking-widest border-b border-gray-100 text-center">Dokumen</th>
+                        <th class="px-6 py-4 bg-gray-50/50 text-xs font-bold text-gray-400 uppercase tracking-widest border-b border-gray-100 text-center">Bimbingan</th>
                         <th class="px-6 py-4 bg-gray-50/50 text-xs font-bold text-gray-400 uppercase tracking-widest border-b border-gray-100 text-center">Aksi</th>
                         <th class="px-6 py-4 bg-gray-50/50 text-xs font-bold text-gray-400 uppercase tracking-widest border-b border-gray-100 rounded-tr-2xl">Waktu Daftar</th>
                     </tr>
@@ -138,9 +139,12 @@
                             @endif
                         </td>
                         <td class="px-6 py-5 text-center">
-                            <a class="dash-link whitespace-nowrap mb-2 inline-block" href="{{ route('admin.bimbingan.laporan', ['nim' => $mahasiswa->nim, 'kegiatan' => 'Magang', 'ta' => request('ta')]) }}">
+                            <a class="dash-button bg-primary-600 text-white hover:bg-primary-700" href="{{ route('admin.bimbingan.laporan', ['nim' => $mahasiswa->nim, 'kegiatan' => 'Magang', 'ta' => request('ta')]) }}">
+                                <i class="fas fa-eye" aria-hidden="true"></i>
                                 Lihat Bimbingan
                             </a>
+                        </td>
+                        <td class="px-6 py-5 text-center">
                             <form action="{{ route('admin.mahasiswa.delete', $mahasiswa->id) }}" method="POST" onsubmit="return confirm('Yakin hapus peserta {{ $mahasiswa->nama }}? Seluruh data jurnal, publikasi, dan penempatan juga akan dihapus.')">
                                 @csrf
                                 @method('DELETE')
