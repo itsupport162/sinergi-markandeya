@@ -104,6 +104,7 @@ class BimbinganMonitoringController extends Controller
     {
         $request->validate([
             'nama' => 'nullable|string|max:255',
+            'nim' => 'nullable|string|max:255',
             'ta' => 'nullable|string|max:100', 'kegiatan' => 'nullable|in:KKN,PPL,PKL,Magang',
             'status' => 'nullable|in:disetujui,perlu_revisi,belum_direview',
             'tanggal_mulai' => 'nullable|date', 'tanggal_selesai' => ['nullable', 'date', ...($request->filled('tanggal_mulai') ? ['after_or_equal:tanggal_mulai'] : [])],
@@ -120,6 +121,7 @@ class BimbinganMonitoringController extends Controller
                     $students->whereRaw("LOWER(nama) LIKE ? ESCAPE '!'", ['%' . $pattern . '%']);
                 }
             });
+        if ($request->filled('nim')) $query->where('bimbingans.nim', $request->query('nim'));
         if ($request->filled('status')) $query->where('status', $request->status);
         if ($request->filled('tanggal_mulai')) $query->whereDate('tanggal_bimbingan', '>=', $request->tanggal_mulai);
         if ($request->filled('tanggal_selesai')) $query->whereDate('tanggal_bimbingan', '<=', $request->tanggal_selesai);

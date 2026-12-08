@@ -138,6 +138,9 @@
                             @endif
                         </td>
                         <td class="px-6 py-5 text-center">
+                            <a class="dash-link whitespace-nowrap mb-2 inline-block" href="{{ route('admin.bimbingan.laporan', ['nim' => $mahasiswa->nim, 'kegiatan' => 'Magang', 'ta' => request('ta')]) }}">
+                                Lihat Bimbingan
+                            </a>
                             <form action="{{ route('admin.mahasiswa.delete', $mahasiswa->id) }}" method="POST" onsubmit="return confirm('Yakin hapus peserta {{ $mahasiswa->nama }}? Seluruh data jurnal, publikasi, dan penempatan juga akan dihapus.')">
                                 @csrf
                                 @method('DELETE')
