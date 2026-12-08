@@ -6,7 +6,7 @@
 <div class="space-y-6">
     <a class="dash-link" href="{{ request('dari') === 'dashboard'
         ? route('admin.bimbingan.dashboard')
-        : route('admin.bimbingan.laporan', request()->only('ta', 'kegiatan', 'status', 'tanggal_mulai', 'tanggal_selesai')) }}">
+        : route('admin.bimbingan.laporan', request()->only('nama', 'ta', 'kegiatan', 'status', 'tanggal_mulai', 'tanggal_selesai')) }}">
         Kembali ke {{ request('dari') === 'dashboard' ? 'Monitoring Bimbingan' : 'Laporan Bimbingan' }}
     </a>
 

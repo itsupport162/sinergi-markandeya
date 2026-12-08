@@ -103,16 +103,22 @@ class BimbinganMonitoringController extends Controller
     public function laporan(Request $request)
     {
         $request->validate([
+            'nama' => 'nullable|string|max:255',
             'ta' => 'nullable|string|max:100', 'kegiatan' => 'nullable|in:KKN,PPL,PKL,Magang',
             'status' => 'nullable|in:disetujui,perlu_revisi,belum_direview',
             'tanggal_mulai' => 'nullable|date', 'tanggal_selesai' => ['nullable', 'date', ...($request->filled('tanggal_mulai') ? ['after_or_equal:tanggal_mulai'] : [])],
         ]);
         $allowed = auth('web')->user()->getAllowedKegiatan();
         if ($request->filled('kegiatan')) abort_unless(in_array($request->kegiatan, $allowed, true), 403);
+        $nama = trim((string) $request->query('nama', ''));
         $query = Bimbingan::with('mahasiswa', 'dosenPembimbing.dosen')
-            ->whereHas('mahasiswa', function ($students) use ($request, $allowed) {
+            ->whereHas('mahasiswa', function ($students) use ($request, $allowed, $nama) {
                 $students->withKegiatanIn($request->filled('kegiatan') ? [$request->kegiatan] : $allowed);
                 if ($request->filled('ta')) $students->withTahunAkademik($request->ta);
+                if ($nama !== '') {
+                    $pattern = strtr(mb_strtolower($nama), ['!' => '!!', '%' => '!%', '_' => '!_']);
+                    $students->whereRaw("LOWER(nama) LIKE ? ESCAPE '!'", ['%' . $pattern . '%']);
+                }
             });
         if ($request->filled('status')) $query->where('status', $request->status);
         if ($request->filled('tanggal_mulai')) $query->whereDate('tanggal_bimbingan', '>=', $request->tanggal_mulai);
