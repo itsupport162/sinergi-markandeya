@@ -143,6 +143,8 @@ Route::middleware(['auth:web'])->group(function () {
     Route::get('/admin/program-kerja/mahasiswa-tanpa-program', [\App\Http\Controllers\Admin\ProgramKerjaMonitoringController::class, 'mahasiswaTanpaProgram'])->name('admin.program-kerja.mahasiswa-tanpa-program');
     Route::get('/admin/program-kerja/semua-program', [\App\Http\Controllers\Admin\ProgramKerjaMonitoringController::class, 'semuaProgram'])->name('admin.program-kerja.semua-program');
     Route::get('/admin/program-kerja/semua-luaran', [\App\Http\Controllers\Admin\ProgramKerjaMonitoringController::class, 'semuaLuaran'])->name('admin.program-kerja.semua-luaran');
+    Route::get('/admin/program-kerja/mahasiswa', [\App\Http\Controllers\Admin\ProgramKerjaMonitoringController::class, 'perMahasiswa'])->name('admin.program-kerja.per-mahasiswa');
+    Route::get('/admin/program-kerja/mahasiswa/{mahasiswa}', [\App\Http\Controllers\Admin\ProgramKerjaMonitoringController::class, 'detailPerMahasiswa'])->name('admin.program-kerja.per-mahasiswa.detail');
     Route::get('/admin/program-kerja/{mahasiswa}', [\App\Http\Controllers\Admin\ProgramKerjaMonitoringController::class, 'detailMahasiswa'])->name('admin.program-kerja.detail-mahasiswa');
 
     Route::get('/admin/monitoring-monev', [\App\Http\Controllers\Admin\MonevMonitoringController::class, 'index'])->name('admin.monev.monitoring');

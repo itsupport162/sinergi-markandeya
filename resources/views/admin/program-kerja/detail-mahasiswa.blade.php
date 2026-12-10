@@ -9,7 +9,10 @@
             <h2 class="text-3xl font-semibold text-gray-900">{{ $mahasiswa->nama }}</h2>
             <p class="text-gray-500 mt-1">NIM: {{ $mahasiswa->nim }}</p>
         </div>
-        <a href="{{ route('admin.program-kerja.dashboard') }}" class="px-6 py-3 bg-gray-200 text-gray-800 font-bold rounded-xl hover:bg-gray-300 transition">
+        @php
+            $dariDaftarMahasiswa = request()->routeIs('admin.program-kerja.per-mahasiswa.detail');
+        @endphp
+        <a href="{{ $dariDaftarMahasiswa ? route('admin.program-kerja.per-mahasiswa', request()->only(['q', 'page'])) : route('admin.program-kerja.dashboard') }}" class="px-6 py-3 bg-gray-200 text-gray-800 font-bold rounded-xl hover:bg-gray-300 transition">
             <i class="fas fa-arrow-left mr-2"></i> Kembali
         </a>
     </div>
@@ -68,11 +71,11 @@
                             </div>
                             <div>
                                 <p class="text-gray-600 text-xs font-semibold">TANGGAL MULAI</p>
-                                <p class="text-gray-900 font-medium">{{ $program->tanggal_mulai->format('d F Y') }}</p>
+                                <p class="text-gray-900 font-medium">{{ $program->tanggal_mulai?->format('d F Y') ?? '-' }}</p>
                             </div>
                             <div>
                                 <p class="text-gray-600 text-xs font-semibold">TANGGAL SELESAI</p>
-                                <p class="text-gray-900 font-medium">{{ $program->tanggal_selesai->format('d F Y') }}</p>
+                                <p class="text-gray-900 font-medium">{{ $program->tanggal_selesai?->format('d F Y') ?? '-' }}</p>
                             </div>
                         </div>
 

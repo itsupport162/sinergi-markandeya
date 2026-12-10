@@ -186,9 +186,18 @@
     <span class="font-medium text-sm">Aktivitas Login</span>
 </a>
 
-<a href="{{ route('admin.program-kerja.dashboard') }}" @if(request()->routeIs('admin.program-kerja.*')) aria-current="page" @endif class="flex items-center space-x-3 px-4 py-3 rounded-xl {{ request()->routeIs('admin.program-kerja.*') ? 'bg-primary-50 text-primary-700 font-bold' : 'text-gray-600' }} hover:bg-primary-50 hover:text-primary-600 transition-all duration-200">
+@php
+    $perMahasiswa = request()->routeIs('admin.program-kerja.per-mahasiswa', 'admin.program-kerja.per-mahasiswa.detail');
+    $programKerjaDashboard = request()->routeIs('admin.program-kerja.*') && ! $perMahasiswa;
+@endphp
+<a href="{{ route('admin.program-kerja.dashboard') }}" @if($programKerjaDashboard) aria-current="page" @endif class="flex items-center space-x-3 px-4 py-3 rounded-xl {{ $programKerjaDashboard ? 'bg-primary-50 text-primary-700 font-bold' : 'text-gray-600' }} hover:bg-primary-50 hover:text-primary-600 transition-all duration-200">
     <i class="fas fa-tasks text-lg"></i>
     <span class="font-medium text-sm">Program Kerja & Luaran</span>
+</a>
+
+<a href="{{ route('admin.program-kerja.per-mahasiswa') }}" @if($perMahasiswa) aria-current="page" @endif class="flex items-center space-x-3 px-4 py-3 rounded-xl {{ $perMahasiswa ? 'bg-primary-50 text-primary-700 font-bold' : 'text-gray-600' }} hover:bg-primary-50 hover:text-primary-600 transition-all duration-200">
+    <i class="fas fa-users text-lg" aria-hidden="true"></i>
+    <span class="font-medium text-sm">Program Kerja per Mahasiswa</span>
 </a>
 
 <a href="{{ route('admin.monev.monitoring') }}" @if(request()->routeIs('admin.monev.*')) aria-current="page" @endif class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600"><i class="fas fa-clipboard-check" aria-hidden="true"></i><span class="font-medium text-sm">Pelaksanaan Monev</span></a>

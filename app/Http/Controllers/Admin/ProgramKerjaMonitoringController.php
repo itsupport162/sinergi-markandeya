@@ -48,15 +48,32 @@ class ProgramKerjaMonitoringController extends Controller
         return view('admin.program-kerja.mahasiswa-tanpa-program', compact('mahasiswaTanpaProgram'));
     }
 
+    public function perMahasiswa(Request $request)
+    {
+        $search = $request->query('q', '');
+        $search = is_string($search) ? trim($search) : '';
+        $daftarMahasiswa = Mahasiswa::withCount('programKerjaIndividu')
+            ->when($search !== '', fn ($query) => $query->where(fn ($query) => $query
+                ->where('nama', 'like', "%{$search}%")
+                ->orWhere('nim', 'like', "%{$search}%")))
+            ->orderBy('nama')
+            ->orderBy('id')
+            ->paginate(20)
+            ->appends(['q' => $search]);
+
+        return view('admin.program-kerja.per-mahasiswa', compact('daftarMahasiswa', 'search'));
+    }
+
     public function detailMahasiswa($mahasiswa)
     {
-        if ($mahasiswa instanceof Mahasiswa) {
-            $mhs = $mahasiswa;
-        } else {
-            $mhs = Mahasiswa::where('nim', $mahasiswa)->orWhere('id', $mahasiswa)->firstOrFail();
-        }
+        return $this->detailPerMahasiswa(
+            Mahasiswa::where('nim', $mahasiswa)->orWhere('id', $mahasiswa)->firstOrFail()
+        );
+    }
 
-        $programs = IndividuProgramKerja::where('nim', $mhs->nim)
+    public function detailPerMahasiswa(Mahasiswa $mahasiswa)
+    {
+        $programs = $mahasiswa->programKerjaIndividu()
             ->with(['luarans', 'dosenMonev.dosen'])
             ->orderBy('created_at', 'desc')
             ->get();
@@ -65,8 +82,6 @@ class ProgramKerjaMonitoringController extends Controller
             ->with('programKerja')
             ->orderBy('created_at', 'desc')
             ->get();
-
-        $mahasiswa = $mhs;
 
         return view('admin.program-kerja.detail-mahasiswa', compact('mahasiswa', 'programs', 'luarans'));
     }

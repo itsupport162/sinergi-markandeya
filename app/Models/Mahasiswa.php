@@ -209,6 +209,11 @@ class Mahasiswa extends Authenticatable
 
     // ==================== RELATIONSHIPS ====================
 
+    public function programKerjaIndividu()
+    {
+        return $this->hasMany(IndividuProgramKerja::class, 'nim', 'nim');
+    }
+
     public function jurnals()
     {
         return $this->hasMany(Jurnal::class, 'nim', 'nim');
