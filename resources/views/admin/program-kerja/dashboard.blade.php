@@ -116,6 +116,11 @@
         </a>
     </div>
 
+    <section aria-labelledby="judul-cari-mahasiswa" class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <h3 id="judul-cari-mahasiswa" class="text-xl font-bold text-gray-900 mb-4">Cari Program Kerja Mahasiswa</h3>
+        @include('admin.program-kerja._cari-mahasiswa')
+    </section>
+
     <!-- Recent Programs -->
     <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8">
         <h3 class="text-xl font-bold text-gray-900 mb-6">Program Kerja Terbaru</h3>

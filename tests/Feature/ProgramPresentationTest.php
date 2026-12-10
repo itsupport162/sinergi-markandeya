@@ -25,7 +25,11 @@ class ProgramPresentationTest extends WorkflowTestCase
         $detailUrl = route('admin.program-kerja.per-mahasiswa.detail', $student);
 
         $this->get($listUrl)->assertRedirect();
-        $this->actingAs($admin, 'web')->get($listUrl)->assertOk()
+        $this->actingAs($admin, 'web')->get(route('admin.program-kerja.dashboard'))->assertOk()
+            ->assertSee('Cari Program Kerja Mahasiswa')
+            ->assertSee('action="'.$listUrl.'"', false)
+            ->assertSee('name="q" type="search"', false);
+        $this->get($listUrl)->assertOk()
             ->assertViewHas('daftarMahasiswa', fn ($students) => $students->pluck('program_kerja_individu_count', 'nama')->all() === [
                 $other->nama => 0,
                 $student->nama => 1,
