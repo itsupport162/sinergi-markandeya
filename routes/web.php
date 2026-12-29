@@ -383,6 +383,8 @@ Route::middleware(['auth:dosen'])->prefix('dosen-pembimbing')->group(function ()
 
     // Dosen Monev (Monitoring & Evaluasi)
     Route::get('/program-kerja-monev', [\App\Http\Controllers\DosenProgramKerjaController::class, 'monevDashboard'])->name('dosen.program-kerja.monev-dashboard');
+    Route::get('/program-kerja-monev/desa-kkn/{lokasi}', [\App\Http\Controllers\MonevKelompokKknController::class, 'show'])->whereNumber('lokasi')->name('dosen.program-kerja.monev-kelompok');
+    Route::post('/program-kerja-monev/desa-kkn/{lokasi}', [\App\Http\Controllers\MonevKelompokKknController::class, 'simpan'])->whereNumber('lokasi')->name('dosen.program-kerja.monev-kelompok.simpan');
     Route::get('/program-kerja-monev/detail/{id}', [\App\Http\Controllers\DosenProgramKerjaController::class, 'monevDetail'])->name('dosen.program-kerja.monev-detail-id');
     Route::post('/program-kerja-monev/detail/{id}/nilai', [\App\Http\Controllers\DosenProgramKerjaController::class, 'inputNilaiMonev'])->name('dosen.program-kerja.monev-nilai-id');
     Route::delete('/program-kerja-monev/detail/{id}/foto/{index}', [\App\Http\Controllers\DosenProgramKerjaController::class, 'deleteFotoMonev'])->name('dosen.program-kerja.monev-delete-foto-id');

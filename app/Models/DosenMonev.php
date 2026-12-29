@@ -126,6 +126,33 @@ class DosenMonev extends Model
         ]);
     }
 
+    /**
+     * Simpan isian satu tahap, lalu sinkronkan ringkasannya ke baris penugasan.
+     * Nilai dan tanggal yang kosong tidak menimpa isian sebelumnya.
+     */
+    public function simpanTahap(int $ke, array $data): DosenMonevTahap
+    {
+        $tahap = DosenMonevTahap::firstOrNew(['dosen_monev_id' => $this->id, 'tahap_ke' => $ke]);
+        $tahap->nilai = $data['nilai'] ?? $tahap->nilai;
+        $tahap->catatan = $data['catatan'] ?? null;
+        $tahap->tanggal_monev = $data['tanggal_monev'] ?? $tahap->tanggal_monev ?? now()->toDateString();
+        $tahap->link_monev = $data['link_monev'] ?? null;
+        $tahap->save();
+        $this->unsetRelation('tahaps');
+
+        // Kolom lama di dosen_monevs masih dibaca oleh beberapa halaman.
+        if ($ke === 1 || empty($this->catatan)) {
+            $this->catatan = $tahap->catatan;
+            $this->tanggal_monev = $tahap->tanggal_monev;
+            $this->link_monev = $tahap->link_monev;
+        }
+        $this->nilai = $this->rata_rata_nilai;
+        $this->touch();
+        $this->save();
+
+        return $tahap;
+    }
+
     public function getTahap1Attribute(): DosenMonevTahap
     {
         return $this->getTahap(1);
