@@ -347,7 +347,7 @@ class DosenProgramKerjaController extends Controller
     }
 
     // Dosen Monev Methods
-    public function monevDashboard(Request $request, \App\Services\MonevMonitoring $monitoring, \App\Services\MonevDesaKkn $monevDesa)
+    public function monevDashboard(Request $request, \App\Services\MonevMonitoring $monitoring)
     {
         $request->validate(['kegiatan'=>'nullable|in:kkn,ppl,pkl,magang', 'q'=>'nullable|string|max:100', 'status'=>'nullable|in:semua,belum,berjalan,lengkap']);
         $dosen = Auth::guard('dosen')->user();
@@ -361,12 +361,9 @@ class DosenProgramKerjaController extends Controller
             if ($request->filled('status') && $request->status !== 'semua' && $row['status'] !== $request->status) return false;
             return !$request->filled('q') || str_contains(mb_strtolower($row['target'].' '.$row['nim'].' '.$row['program']), mb_strtolower($request->q));
         })->values();
-        $penugasanKkn = $monevDesa->penugasan($dosen->getAllNidns());
-        $daftarDesa = $monevDesa->daftarDesa($penugasanKkn);
-        $tanpaDesa = $penugasanKkn->whereNull('penempatan')->count();
         $page = \Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPage();
         $monevPrograms = new \Illuminate\Pagination\LengthAwarePaginator($rows->forPage($page,20)->values(),$rows->count(),20,$page,['path'=>$request->url(),'query'=>$request->query()]);
-        return view('dosen.program-kerja.monev-dashboard', compact('monevPrograms','totalTugas','totalSelesai','totalBelum','totalLengkap','daftarDesa','tanpaDesa'));
+        return view('dosen.program-kerja.monev-dashboard', compact('monevPrograms','totalTugas','totalSelesai','totalBelum','totalLengkap'));
     }
 
     public function monevDetail(Request $request, $idOrType, $programId = null)
@@ -451,7 +448,26 @@ class DosenProgramKerjaController extends Controller
             'link_monev.url' => 'Format tautan Google Drive / dokumentasi harus berupa URL yang valid (diawali https://)',
         ]);
 
-        $monev->simpanTahap($tahapKe, $request->only(['nilai', 'catatan', 'tanggal_monev', 'link_monev']));
+        $tahap = DosenMonevTahap::firstOrNew([
+            'dosen_monev_id' => $monev->id,
+            'tahap_ke' => $tahapKe,
+        ]);
+
+        $tahap->nilai = $request->filled('nilai') ? $request->input('nilai') : $tahap->nilai;
+        $tahap->catatan = $request->input('catatan');
+        $tahap->tanggal_monev = $request->filled('tanggal_monev') ? $request->input('tanggal_monev') : ($tahap->tanggal_monev ?: now()->toDateString());
+        $tahap->link_monev = $request->input('link_monev');
+        $tahap->save();
+
+        // Also sync to main dosen_monev row for backward compatibility
+        if ($tahapKe === 1 || empty($monev->catatan)) {
+            $monev->catatan = $tahap->catatan;
+            $monev->tanggal_monev = $tahap->tanggal_monev;
+            $monev->link_monev = $tahap->link_monev;
+        }
+        $monev->nilai = $monev->rata_rata_nilai;
+        $monev->touch();
+        $monev->save();
 
         // Send notifications
         $tahapLabel = match($tahapKe) {

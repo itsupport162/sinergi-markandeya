@@ -363,11 +363,6 @@ Route::middleware(['auth:dosen'])->prefix('dosen-pembimbing')->group(function ()
     Route::get('/ujian/{nim}', [DosenPengujiController::class, 'detailMahasiswa'])->name('dosen.ujian.detail');
     Route::post('/ujian/{nim}/nilai', [DosenPengujiController::class, 'inputNilai'])->name('dosen.ujian.nilai');
 
-    // Penilaian KKN per kelompok (desa)
-    Route::get('/nilai-kelompok-kkn', [\App\Http\Controllers\NilaiKelompokKknController::class, 'index'])->name('dosen.nilai-kelompok.index');
-    Route::get('/nilai-kelompok-kkn/{peran}/{lokasi}', [\App\Http\Controllers\NilaiKelompokKknController::class, 'show'])->whereIn('peran', ['penguji', 'pembimbing'])->whereNumber('lokasi')->name('dosen.nilai-kelompok.show');
-    Route::post('/nilai-kelompok-kkn/{peran}/{lokasi}', [\App\Http\Controllers\NilaiKelompokKknController::class, 'simpan'])->whereIn('peran', ['penguji', 'pembimbing'])->whereNumber('lokasi')->name('dosen.nilai-kelompok.simpan');
-
     // Fitur Penilai Publikasi & Diseminasi
     Route::get('/publikasi-penilaian', [DosenPenilaiPublikasiController::class, 'dosenIndex'])->name('dosen.publikasi.index');
     Route::get('/publikasi-penilaian/{nim}', [DosenPenilaiPublikasiController::class, 'detailMahasiswa'])->name('dosen.publikasi.detail');
@@ -383,8 +378,6 @@ Route::middleware(['auth:dosen'])->prefix('dosen-pembimbing')->group(function ()
 
     // Dosen Monev (Monitoring & Evaluasi)
     Route::get('/program-kerja-monev', [\App\Http\Controllers\DosenProgramKerjaController::class, 'monevDashboard'])->name('dosen.program-kerja.monev-dashboard');
-    Route::get('/program-kerja-monev/desa-kkn/{lokasi}', [\App\Http\Controllers\MonevKelompokKknController::class, 'show'])->whereNumber('lokasi')->name('dosen.program-kerja.monev-kelompok');
-    Route::post('/program-kerja-monev/desa-kkn/{lokasi}', [\App\Http\Controllers\MonevKelompokKknController::class, 'simpan'])->whereNumber('lokasi')->name('dosen.program-kerja.monev-kelompok.simpan');
     Route::get('/program-kerja-monev/detail/{id}', [\App\Http\Controllers\DosenProgramKerjaController::class, 'monevDetail'])->name('dosen.program-kerja.monev-detail-id');
     Route::post('/program-kerja-monev/detail/{id}/nilai', [\App\Http\Controllers\DosenProgramKerjaController::class, 'inputNilaiMonev'])->name('dosen.program-kerja.monev-nilai-id');
     Route::delete('/program-kerja-monev/detail/{id}/foto/{index}', [\App\Http\Controllers\DosenProgramKerjaController::class, 'deleteFotoMonev'])->name('dosen.program-kerja.monev-delete-foto-id');

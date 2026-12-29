@@ -21,11 +21,6 @@
     <span class="font-medium text-sm">Mahasiswa Ujian</span>
 </a>
 
-<a href="{{ route('dosen.nilai-kelompok.index') }}" @if(request()->routeIs('dosen.nilai-kelompok.*')) aria-current="page" @endif class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-primary-50 hover:text-primary-600 transition-all duration-200">
-    <i class="fas fa-users text-lg"></i>
-    <span class="font-medium text-sm">Nilai Kelompok KKN</span>
-</a>
-
 <div class="pt-4 pb-2">
     <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]">Publikasi & Diseminasi</p>
 </div>

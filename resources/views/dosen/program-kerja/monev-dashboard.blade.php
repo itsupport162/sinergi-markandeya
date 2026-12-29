@@ -18,23 +18,6 @@
     @if(session('success'))<div class="dash-message">{{ session('success') }}</div>
 @endif
 
-    @if($daftarDesa->isNotEmpty() || $tanpaDesa > 0)
-    <section class="dash-card"><div class="dash-card-heading"><div><h2>Monev KKN per desa</h2><p>Isi Monev untuk seluruh anggota satu desa sekaligus. Nilai tiap mahasiswa tetap bisa dibedakan.</p></div></div>
-        @if($daftarDesa->isNotEmpty())
-        <div class="overflow-x-auto"><table class="monev-table"><thead><tr><th>Desa</th><th>Anggota</th><th>Monev 1</th><th>Monev 2</th><th>Monev 3</th><th>Aksi</th></tr></thead><tbody>
-        @foreach($daftarDesa as $desa)
-        <tr><td><strong>Desa {{ $desa['lokasi']->desa }}</strong><small>{{ $desa['tahun_akademik'] ?: 'Periode belum diatur' }}</small></td><td>{{ $desa['total'] }} penugasan</td>
-            @foreach($desa['tahap'] as $jumlah)<td><span class="dash-badge {{ $jumlah === $desa['total'] ? 'dash-badge-green' : 'dash-badge-gold' }}">{{ $jumlah }} dari {{ $desa['total'] }}</span></td>
-            @endforeach
-            <td><a class="dash-button bg-primary-600 text-white" href="{{ route('dosen.program-kerja.monev-kelompok', ['lokasi' => $desa['lokasi']->id, 'tahun_akademik' => $desa['tahun_akademik']]) }}">Isi Monev Desa</a></td></tr>
-        @endforeach
-        </tbody></table></div>
-        @endif
-        @if($tanpaDesa > 0)<p class="monev-note">{{ $tanpaDesa }} penugasan KKN belum masuk desa mana pun karena mahasiswanya belum ditempatkan. Isi lewat Buka Monev di bawah.</p>
-        @endif
-    </section>
-    @endif
-
     <section class="dash-card"><div class="dash-card-heading"><h2>Hasil penugasan</h2><span class="dash-subtle-chip">{{ $monevPrograms->total() }} penugasan</span></div><div class="overflow-x-auto"><table class="monev-table"><thead><tr><th>Mahasiswa / Lokasi</th><th>Kegiatan / Jenis</th><th>Monev 1<br><small>Awal</small></th><th>Monev 2<br><small>Progres</small></th><th>Monev 3<br><small>Akhir</small></th><th>Progres</th><th>Aksi</th></tr></thead><tbody>
     @forelse($monevPrograms as $row)
     <tr><td><strong>{{ $row['target'] }}</strong><small>{{ $row['nim'] ? 'NIM '.$row['nim'] : 'Penugasan kelompok' }}</small>@if($row['program'])<small>{{ $row['program'] }}</small>
