@@ -31,7 +31,7 @@ abstract class WorkflowTestCase extends TestCase
             'pengajuan_lokasi_pkl' => ['nim', 'nama_instansi', 'alamat', 'kontak', 'status'],
             'pengajuan_lokasi_magang' => ['nim', 'nama_instansi', 'alamat', 'kontak', 'status'],
             'dosen_pembimbings' => ['nim', 'nidn', 'nilai'],
-            'dosen_pengujis' => ['nim', 'nidn', 'nilai'],
+            'dosen_pengujis' => ['nim', 'nidn', 'nilai', 'catatan', 'nilai_keterlaksanaan', 'nilai_kontribusi', 'nilai_kerjasama', 'nilai_kreativitas', 'nilai_partisipasi'],
             'dosen_penilai_publikasis' => ['nim', 'nidn', 'nilai'],
             'pembimbing_luar_mahasiswa' => ['nim', 'pembimbing_luar_id', 'nilai'],
             'pengumuman' => ['judul', 'isi'],

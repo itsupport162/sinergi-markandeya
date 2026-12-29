@@ -363,6 +363,11 @@ Route::middleware(['auth:dosen'])->prefix('dosen-pembimbing')->group(function ()
     Route::get('/ujian/{nim}', [DosenPengujiController::class, 'detailMahasiswa'])->name('dosen.ujian.detail');
     Route::post('/ujian/{nim}/nilai', [DosenPengujiController::class, 'inputNilai'])->name('dosen.ujian.nilai');
 
+    // Penilaian KKN per kelompok (desa)
+    Route::get('/nilai-kelompok-kkn', [\App\Http\Controllers\NilaiKelompokKknController::class, 'index'])->name('dosen.nilai-kelompok.index');
+    Route::get('/nilai-kelompok-kkn/{peran}/{lokasi}', [\App\Http\Controllers\NilaiKelompokKknController::class, 'show'])->whereIn('peran', ['penguji', 'pembimbing'])->whereNumber('lokasi')->name('dosen.nilai-kelompok.show');
+    Route::post('/nilai-kelompok-kkn/{peran}/{lokasi}', [\App\Http\Controllers\NilaiKelompokKknController::class, 'simpan'])->whereIn('peran', ['penguji', 'pembimbing'])->whereNumber('lokasi')->name('dosen.nilai-kelompok.simpan');
+
     // Fitur Penilai Publikasi & Diseminasi
     Route::get('/publikasi-penilaian', [DosenPenilaiPublikasiController::class, 'dosenIndex'])->name('dosen.publikasi.index');
     Route::get('/publikasi-penilaian/{nim}', [DosenPenilaiPublikasiController::class, 'detailMahasiswa'])->name('dosen.publikasi.detail');
